@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shree NeRoG — AI Physiotherapy, Bhaktapur</title>
+<meta name="description" content="Shree NeRoG Physiotherapy Centre, Sallaghari, Bhaktapur. Free online consultation, group therapy, travel-ready programmes and advanced rehab equipment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+/* ===== Theme: change the accent colour here ===== */
+:root{--accent:#5CF2E0}
+html{scroll-behavior:smooth}
+/* ===== AI triage (built by the script at the bottom) ===== */
+.zone{position:absolute;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:transparent;border:2px dashed #4A6890}
+.zone .zone-dot{width:14px;height:14px;border-radius:50%;background:#4A6890}
+.zone.on{background:rgba(92,242,224,.18);border:2px solid var(--accent)}
+.zone.on .zone-dot{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.bubble-user{align-self:flex-end;background:#16243A;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:80%}
+.bubble-bot{background:rgba(92,242,224,.08);border:1px solid rgba(92,242,224,.3);border-radius:16px 16px 16px 4px;padding:14px 16px;line-height:1.6}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3}
+.bar{height:4px;background:#16243A;border-radius:4px}
+.bar-fill{height:4px;border-radius:4px;background:var(--accent);transition:width .3s}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:44px;padding:10px 18px;border-radius:12px;font-size:15px;cursor:pointer;background:#0F1A2C;color:#E6EDF7;border:1px solid #2A3A52}
+.opt:hover{border-color:var(--accent)}
+.sum-row{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-bottom:1px solid #16243A;padding-bottom:8px}
+.sum-row span:last-child{text-align:right}
+.muted{color:#A9B6C8}.small{font-size:14px}.accent{color:var(--accent)}
+.alert{background:rgba(255,159,90,.12);border:1px solid #FF9F5A;border-radius:12px;padding:12px 14px;color:#FFC79A;font-size:14px;line-height:1.5}
+.btn-primary{background:var(--accent);color:#04131A!important;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px}
+.btn-ghost{min-height:44px;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;background:transparent;color:#E6EDF7;border:1px solid #2A3A52}
+
+body{margin:0;background:#05080F}
+a{color:var(--accent)}a:hover{color:#B8FFF6}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(500px)}}
+.node{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.scanline{animation:scan 3.2s linear infinite alternate}
+button{font-family:inherit}
+@media (max-width:640px){
+.wrap{padding-left:16px!important;padding-right:16px!important}
+.navlinks{display:none!important}
+.card{padding:20px 16px!important;border-radius:20px!important}
+.card-in{padding:18px 14px!important}
+h2{font-size:34px!important}
+.stat{font-size:18px!important}
+}
+</style>
+</head>
+<body>
+<div style="background:#05080F;color:#E6EDF7;font-family:Inter,system-ui,sans-serif;min-height:100vh;background-image:linear-gradient(rgba(92,242,224,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(92,242,224,.05) 1px,transparent 1px);background-size:48px 48px">
+
+<!-- NAV -->
+<header class="wrap" style="max-width:1280px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#E6EDF7">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" style="stroke:var(--accent)" stroke-width="1.5"></circle><path d="M8 18h5l3-7 4 14 3-7h5" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em">SHREE NeRoG<span style="color:var(--accent)">.ai</span></span>
+</a>
+<nav class="navlinks" style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="#triage" style="color:#A9B6C8;text-decoration:none">AI Triage</a>
+<a href="#twin" style="color:#A9B6C8;text-decoration:none">Programmes</a>
+<a href="#care" style="color:#A9B6C8;text-decoration:none">Treatments</a>
+<a href="#services" style="color:#A9B6C8;text-decoration:none">Services</a>
+<a href="#visit" style="color:#A9B6C8;text-decoration:none">Visit</a>
+</nav>
+<a href="#book" style="background:var(--accent);color:#04131A;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;font-size:15px">Book a session</a>
+</header>
+
+<!-- HERO + AI TRIAGE (one interactive scanner) -->
+<section id="top" class="wrap" style="max-width:1280px;margin:0 auto;padding:48px 32px 88px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">// PHYSIOTHERAPY × ARTIFICIAL INTELLIGENCE · BHAKTAPUR</div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.03em">Your body, decoded.<br><span style="color:var(--accent)">Your recovery,</span> engineered.</h1>
+</div>
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-size:18px;line-height:1.6;color:#A9B6C8">Tap where it hurts on the scanner, answer 5 quick questions, and our physiotherapist reviews your answers on WhatsApp and replies with the right next step.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="#triage" style="background:var(--accent);color:#04131A;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">Start free consultation ↓</a>
+<a href="#twin" style="border:1px solid #2A3A52;color:#E6EDF7;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">Group &amp; travel programmes</a>
+</div>
+</div>
+</div>
+
+<div id="triage" class="card" style="border:1px solid #1A2840;border-radius:28px;background:#0A1120;padding:32px;display:flex;flex-wrap:wrap;gap:40px;align-items:stretch">
+<!-- scanner figure -->
+<div style="flex:0 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div style="position:relative;width:260px;height:520px;border:1px solid #1A2840;border-radius:22px;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.12),transparent 65%);overflow:hidden">
+<div class="scanline" style="position:absolute;left:0;right:0;top:10px;height:2px;background:var(--accent);box-shadow:0 0 18px var(--accent);pointer-events:none"></div>
+<svg viewBox="0 0 200 400" width="260" height="520" aria-hidden="true" style="position:absolute;left:0;top:0">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#4A6890"><path d="M56 88L46 150L40 208" stroke-width="18"></path><path d="M144 88L154 150L160 208" stroke-width="18"></path><path d="M84 196L80 290L78 370" stroke-width="24"></path><path d="M116 196L120 290L122 370" stroke-width="24"></path><path d="M78 376L62 382M122 376L138 382" stroke-width="12"></path></g>
+<g stroke="#0F1D33"><path d="M56 88L46 150L40 208" stroke-width="14"></path><path d="M144 88L154 150L160 208" stroke-width="14"></path><path d="M84 196L80 290L78 370" stroke-width="20"></path><path d="M116 196L120 290L122 370" stroke-width="20"></path><path d="M78 376L62 382M122 376L138 382" stroke-width="8"></path></g>
+</g>
+<g fill="#0F1D33" stroke="#4A6890" stroke-width="2">
+<ellipse cx="38" cy="224" rx="8" ry="12"></ellipse>
+<ellipse cx="162" cy="224" rx="8" ry="12"></ellipse>
+<path d="M66 72Q100 64 134 72Q146 76 146 92L136 150Q132 172 136 202L64 202Q68 172 64 150L54 92Q54 76 66 72Z"></path>
+<path d="M92 52L92 68L108 68L108 52Z"></path>
+<ellipse cx="100" cy="36" rx="17" ry="21"></ellipse>
+</g>
+<path d="M100 76V196" stroke="#4A6890" stroke-width="1" stroke-dasharray="3 4" fill="none"></path>
+<g style="fill:var(--accent)">
+<circle class="node" cx="56" cy="88" r="3"></circle>
+<circle class="node" cx="46" cy="150" r="3" style="animation-delay:.5s"></circle>
+<circle class="node" cx="40" cy="208" r="3" style="animation-delay:.8s"></circle>
+<circle class="node" cx="84" cy="200" r="3" style="animation-delay:1s"></circle>
+<circle class="node" cx="80" cy="290" r="3" style="animation-delay:1.3s"></circle>
+<circle class="node" cx="78" cy="370" r="3" style="animation-delay:1.6s"></circle>
+</g>
+</svg>
+<div id="zones"></div>
+<div style="position:absolute;left:12px;top:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#7F8EA3;pointer-events:none">SCANNER · 8 ZONES</div>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3">TAP WHERE IT HURTS</div>
+</div>
+
+<!-- questionnaire panel -->
+<div class="card-in" style="flex:1 1 440px;min-width:0;background:#05080F;border:1px solid #1F3350;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;font-size:16px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+<div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)"></span>NeRoG Assistant · online</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FFC79A">ZONE · <span id="zoneLabel"></span></div>
+</div>
+<div id="chat" style="display:flex;flex-direction:column;gap:16px"></div>
+<div style="margin-top:auto;font-size:12px;color:#7F8EA3">Not a diagnosis. For emergencies, seek urgent care.</div>
+</div>
+</div>
+</section>
+<!-- DIGITAL TWIN FEATURES -->
+<section id="twin" class="wrap" style="max-width:1280px;margin:0 auto;padding:0 32px 88px;display:flex;flex-direction:column;gap:32px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">02 · THE INTELLIGENT CLINIC</div>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;max-width:760px">Care that sees, learns and adapts with you.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">GROUP THERAPY</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Small-group sessions</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Physio-led group classes for back care, knee strength and mobility. Train alongside others with the same goals. [DAYS &amp; TIMES] · [PRICE] per session.</p>
+<a href="#book" style="align-self:flex-start;background:var(--accent);color:#04131A;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book a group slot →</a>
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">TRAVEL PACKAGES</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Before You Fly programmes</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Short travel-ready courses so you board pain-free and arrive ready to move. Choose a package: [PACKAGE 1] · [PACKAGE 2] · [PACKAGE 3].</p>
+<a href="#book" style="align-self:flex-start;background:var(--accent);color:#04131A;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Choose a package →</a>
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">CLINICAL DECISION SUPPORT</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Evidence-backed plans</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Our AI cross-checks your findings against clinical guidelines so your physio builds the plan on the strongest evidence.</p>
+
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">SMART HOME PROGRAMME</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Exercises that coach you</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Guided video exercises with rep counting and form feedback, adapting difficulty as you get stronger.</p>
+
+</div>
+</div>
+</section>
+
+<!-- RECOVERY DASHBOARD PREVIEW -->
+<section id="care" class="wrap" style="max-width:1280px;margin:0 auto;padding:0 32px 88px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">03 · RECOVERY, VISUALISED</div>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em">Watch yourself get better.</h2>
+<p style="margin:0;color:#A9B6C8;font-size:17px;line-height:1.6">Your patient app shows range of motion, pain trend and exercise streaks after every session. Your physio sees it too — and adjusts the plan before you plateau.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px">
+<li>◆ Electrotherapy, manual therapy &amp; exercise rehab</li>
+<li>◆ Back pain, knee osteoarthritis, sports injuries</li>
+<li>◆ "Before You Fly" travel-ready programme</li>
+</ul>
+</div>
+<div class="card" style="flex:1 1 460px;min-width:0;background:#0A1120;border:1px solid #1A2840;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3"><span>KNEE FLEXION · WEEKS 1–6</span><span style="color:var(--accent)">SAMPLE DATA</span></div>
+<svg viewBox="0 0 460 180" width="100%" role="img" aria-label="Sample chart: knee flexion improving over six weeks">
+<g stroke="#1A2840"><line x1="0" y1="30" x2="460" y2="30"></line><line x1="0" y1="90" x2="460" y2="90"></line><line x1="0" y1="150" x2="460" y2="150"></line></g>
+<polyline points="10,150 90,128 170,110 250,84 330,62 450,40" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"></polyline>
+<g style="fill:var(--accent)"><circle cx="10" cy="150" r="4"></circle><circle cx="170" cy="110" r="4"></circle><circle cx="330" cy="62" r="4"></circle><circle cx="450" cy="40" r="6"></circle></g>
+</svg>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<div style="background:#05080F;border-radius:14px;padding:14px;border-top:3px solid #FF9F5A;display:flex;flex-direction:column;gap:6px"><div style="font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:#7F8EA3">हप्ता १</div><div lang="ne" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:17px;line-height:1.5;font-weight:600;color:#FFC79A">"दुखाइले हिँड्न गाह्रो"</div></div>
+<div style="background:#05080F;border-radius:14px;padding:14px;border-top:3px solid #F2D45C;display:flex;flex-direction:column;gap:6px"><div style="font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:#7F8EA3">हप्ता ३</div><div lang="ne" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:17px;line-height:1.5;font-weight:600;color:#F7E39A">"दुखाइ कम हुँदै छ, हिँड्न अलि सजिलो"</div></div>
+<div style="background:#05080F;border-radius:14px;padding:14px;border-top:3px solid var(--accent);display:flex;flex-direction:column;gap:6px"><div style="font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;color:#7F8EA3">हप्ता ५</div><div lang="ne" style="font-family:'Noto Sans Devanagari',sans-serif;font-size:17px;line-height:1.5;font-weight:600;color:var(--accent)">"दुखाइ कम, भर्‍याङ चढ्न गाह्रो"</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div style="background:#05080F;border-radius:14px;padding:14px"><div style="font-size:12px;color:#7F8EA3">Range</div><div class="stat" style="font-family:'Space Grotesk',sans-serif;font-size:22px">[ROM]°</div></div>
+<div style="background:#05080F;border-radius:14px;padding:14px"><div style="font-size:12px;color:#7F8EA3">Pain</div><div class="stat" style="font-family:'Space Grotesk',sans-serif;font-size:22px">[x]/10</div></div>
+<div style="background:#05080F;border-radius:14px;padding:14px"><div style="font-size:12px;color:#7F8EA3">Streak</div><div class="stat" style="font-family:'Space Grotesk',sans-serif;font-size:22px">[n] days</div></div>
+</div>
+</div>
+</section>
+
+<!-- SPECIALIZED SERVICES -->
+<section id="services" class="wrap" style="max-width:1280px;margin:0 auto;padding:0 32px 64px;display:flex;flex-direction:column;gap:32px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">04 · ADVANCED EQUIPMENT</div>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:48px;line-height:1.05;font-weight:600;letter-spacing:-.02em">Our specialized services</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Robotic Ankle Trainer]</div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">ROBOTICS</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Robotic Ankle Trainer</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Motor-guided ankle movement with controlled range and resistance, for stroke, sprain and post-surgery rehab.</p>
+<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this therapy →</a>
+</div>
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Wrist CPM]</div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">CONTINUOUS PASSIVE MOTION</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Wrist CPM</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Gently moves the wrist through a set range, again and again, to ease stiffness after fractures or surgery.</p>
+<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this therapy →</a>
+</div>
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Laser Therapy]</div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">LASER THERAPY</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Laser Therapy</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Low-level laser used to help reduce pain and inflammation in tendons, joints and soft tissue.</p>
+<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this therapy →</a>
+</div>
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Iontophoresis]</div>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">IONTOPHORESIS</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Iontophoresis</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">A mild electric current carries medication through the skin to the painful area, with no needles.</p>
+<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this therapy →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BOOK / VISIT BAR -->
+<section id="book" class="wrap" style="max-width:1280px;margin:0 auto;padding:0 32px 64px">
+<div id="visit" class="card" style="border-radius:24px;border:1px solid var(--accent);background:#0A1120;padding:28px 32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+<p style="margin:0;color:#A9B6C8;font-size:16px;line-height:1.6;flex:1 1 360px;min-width:0"><span style="color:#E6EDF7;font-weight:600">Shree NeRoG Physiotherapy Centre</span><br>Sallaghari Shopping Complex, 2nd Floor, Bhaktapur · <a href="tel:9769000758">9769000758</a></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="tel:9769000758" style="background:var(--accent);color:#04131A;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">Call to book</a>
+<a href="https://wa.me/9779769000758" style="border:1px solid #2A3A52;color:#E6EDF7;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">WhatsApp</a>
+</div>
+</div>
+</section>
+<footer class="wrap" style="max-width:1280px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:13px;color:#7F8EA3;font-family:'JetBrains Mono',monospace">
+<span>© Shree NeRoG Physiotherapy Centre</span>
+<span>AI assists. Physiotherapists decide.</span>
+</footer>
+</div>
+
+<script>
+// ===== AI TRIAGE — edit body areas, questions and WhatsApp number here =====
+const WHATSAPP_NUMBER = '9779769000758'; // country code + number, no "+"
+
+const AREAS = {
+  neck:     { label: 'Neck',         name: 'neck',        spot: [130, 78],  q: 'Does the pain spread into your shoulder or arm, and is it worse after long screen time?', path: 'Posture & cervical mobility programme' },
+  shoulder: { label: 'Shoulder',     name: 'shoulder',    spot: [187, 114], q: 'Is it hard to lift your arm above your head, or does it hurt at night when lying on that side?', path: 'Shoulder mobility & strength rehab' },
+  elbow:    { label: 'Elbow',        name: 'elbow',       spot: [200, 195], q: 'Does it hurt when you grip, lift a bag or twist a jar lid?', path: 'Elbow tendon & grip rehab' },
+  wrist:    { label: 'Wrist / hand', name: 'wrist',       spot: [208, 270], q: 'Do you feel tingling or numbness in your fingers, especially at night or when typing?', path: 'Wrist & hand function programme' },
+  back:     { label: 'Lower back',   name: 'lower back',  spot: [130, 221], q: 'Does bending forward make it worse, and do you feel any tingling down the leg?', path: 'Spinal assessment + core rehab' },
+  hip:      { label: 'Hip',          name: 'hip',         spot: [151, 262], q: 'Is the pain at the front, side or back of the hip, and does walking up stairs trigger it?', path: 'Hip function & gait analysis' },
+  knee:     { label: 'Knee',         name: 'knee',        spot: [156, 377], q: 'Is there stiffness in the morning, swelling, or clicking when you squat?', path: 'Knee OA / joint loading programme' },
+  ankle:    { label: 'Ankle',        name: 'ankle',       spot: [159, 481], q: 'Did it start after a twist or sprain, and can you put full weight on it?', path: 'Ankle stability & return-to-sport' }
+};
+
+function questionsFor(area) {
+  return [
+    { k: 'Duration',      text: 'How long have you had this pain?', opts: ['Less than 1 week', '1–6 weeks', 'More than 6 weeks'] },
+    { k: 'Pain now',      text: 'How bad is the pain right now (0 = none, 10 = worst)?', opts: ['Mild (0–3)', 'Moderate (4–6)', 'Severe (7–10)'] },
+    { k: 'Started by',    text: 'How did it start?', opts: ['Injury or fall', 'Came on gradually', 'After surgery', 'Not sure'] },
+    { k: 'Specific',      text: area.q, opts: ['Yes', 'No', 'Sometimes'] },
+    { k: 'Warning signs', text: 'Do you have any of these: numbness or weakness that is spreading, loss of bladder or bowel control, fever, unexplained weight loss, or severe pain at night?', opts: ['No, none of these', 'Yes, one or more'], redFlag: 'Yes, one or more' }
+  ];
+}
+
+// ===== state & rendering =====
+let picked = 'back';
+let answers = [];
+
+const zonesEl = document.getElementById('zones');
+const chatEl = document.getElementById('chat');
+const zoneLabelEl = document.getElementById('zoneLabel');
+
+function el(tag, attrs = {}, text) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function renderZones() {
+  zonesEl.innerHTML = '';
+  for (const [key, a] of Object.entries(AREAS)) {
+    const on = key === picked;
+    const [x, y] = a.spot;
+    const b = el('button', { type: 'button', class: 'zone' + (on ? ' on' : ''), 'aria-label': a.label, title: a.label, 'aria-pressed': on });
+    b.style.left = (x - 22) + 'px';
+    b.style.top = (y - 22) + 'px';
+    b.appendChild(el('span', { class: 'zone-dot' }));
+    b.addEventListener('click', () => { picked = key; answers = []; render(); });
+    zonesEl.appendChild(b);
+  }
+}
+
+function renderChat() {
+  const area = AREAS[picked];
+  const qs = questionsFor(area);
+  zoneLabelEl.textContent = area.label;
+  chatEl.innerHTML = '';
+  chatEl.appendChild(el('div', { class: 'bubble-user' }, 'I have pain in my ' + area.name + '.'));
+
+  if (answers.length < qs.length) {
+    const step = answers.length, q = qs[step];
+    chatEl.appendChild(el('div', { class: 'mono' }, 'QUESTION ' + (step + 1) + ' OF ' + qs.length));
+    const bar = el('div', { class: 'bar' }); const fill = el('div', { class: 'bar-fill' });
+    fill.style.width = Math.round(step / qs.length * 100) + '%'; bar.appendChild(fill); chatEl.appendChild(bar);
+    chatEl.appendChild(el('div', { class: 'bubble-bot' }, q.text));
+    const opts = el('div', { class: 'opts' });
+    q.opts.forEach((label) => {
+      const b = el('button', { type: 'button', class: 'opt' }, label);
+      b.addEventListener('click', () => { answers.push(label); renderChat(); });
+      opts.appendChild(b);
+    });
+    chatEl.appendChild(opts);
+    return;
+  }
+
+  chatEl.appendChild(el('div', { class: 'mono' }, 'YOUR ANSWERS'));
+  answers.forEach((v, i) => {
+    const row = el('div', { class: 'sum-row' });
+    row.appendChild(el('span', { class: 'muted' }, qs[i].k));
+    row.appendChild(el('span', {}, v));
+    chatEl.appendChild(row);
+  });
+  if (qs.some((q, i) => q.redFlag && answers[i] === q.redFlag)) {
+    chatEl.appendChild(el('div', { class: 'alert' }, 'Some of your answers need prompt medical attention. Please call us on 9769000758 or visit a hospital today.'));
+  }
+  const sug = el('div', { class: 'muted small' }, 'Suggested starting point: ');
+  sug.appendChild(el('strong', { class: 'accent' }, area.path));
+  sug.appendChild(document.createTextNode(' — your physio confirms.'));
+  chatEl.appendChild(sug);
+
+  const msg = 'Hello Shree NeRoG, I filled the online assessment.\nArea: ' + area.label + '\n' +
+    answers.map((v, i) => qs[i].k + ': ' + v).join('\n') + '\nPlease advise me on the next step.';
+  const actions = el('div', { class: 'opts' });
+  const wa = el('a', { class: 'btn-primary', href: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'Send to physio on WhatsApp →');
+  const again = el('button', { type: 'button', class: 'btn-ghost' }, 'Start again');
+  again.addEventListener('click', () => { answers = []; renderChat(); });
+  actions.append(wa, again);
+  chatEl.appendChild(actions);
+}
+
+function render() { renderZones(); renderChat(); }
+render();
+</script>
+</body>
+</html>
