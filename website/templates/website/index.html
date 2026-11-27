@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,19 +20,29 @@ html{scroll-behavior:smooth}
 .zone.on{background:rgba(92,242,224,.18);border:2px solid var(--accent)}
 .zone.on .zone-dot{background:var(--accent);box-shadow:0 0 14px var(--accent)}
 .bubble-user{align-self:flex-end;background:#16243A;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:80%}
-.bubble-bot{background:rgba(92,242,224,.08);border:1px solid rgba(92,242,224,.3);border-radius:16px 16px 16px 4px;padding:14px 16px;line-height:1.6}
+.bot-row{display:flex;gap:10px;align-items:flex-start;max-width:92%}
+.avatar{flex:0 0 auto;width:26px;height:26px;border-radius:50%;margin-top:2px;background:#0F1A2C;border:1px solid rgba(92,242,224,.4);display:flex;align-items:center;justify-content:center}
+.avatar::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.bot-body{padding-top:3px;line-height:1.6}
+.typing{display:flex;gap:4px;align-items:center;padding-top:10px}
+.typing span{width:6px;height:6px;border-radius:50%;background:#7F8EA3;animation:typingBlink 1.1s infinite ease-in-out}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBlink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chat-scroll::-webkit-scrollbar{width:6px}
+.chat-scroll::-webkit-scrollbar-thumb{background:#1F3350;border-radius:3px}
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3}
 .bar{height:4px;background:#16243A;border-radius:4px}
 .bar-fill{height:4px;border-radius:4px;background:var(--accent);transition:width .3s}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opt{min-height:44px;padding:10px 18px;border-radius:12px;font-size:15px;cursor:pointer;background:#0F1A2C;color:#E6EDF7;border:1px solid #2A3A52}
 .opt:hover{border-color:var(--accent)}
-.sum-row{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-bottom:1px solid #16243A;padding-bottom:8px}
-.sum-row span:last-child{text-align:right}
-.muted{color:#A9B6C8}.small{font-size:14px}.accent{color:var(--accent)}
+.accent{color:var(--accent)}
 .alert{background:rgba(255,159,90,.12);border:1px solid #FF9F5A;border-radius:12px;padding:12px 14px;color:#FFC79A;font-size:14px;line-height:1.5}
 .btn-primary{background:var(--accent);color:#04131A!important;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px}
 .btn-ghost{min-height:44px;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;background:transparent;color:#E6EDF7;border:1px solid #2A3A52}
+.svc-photo{aspect-ratio:4/3;overflow:hidden}
+.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
 
 body{margin:0;background:#05080F}
 a{color:var(--accent)}a:hover{color:#B8FFF6}
@@ -44,7 +55,6 @@ button{font-family:inherit}
 .wrap{padding-left:16px!important;padding-right:16px!important}
 .navlinks{display:none!important}
 .card{padding:20px 16px!important;border-radius:20px!important}
-.card-in{padding:18px 14px!important}
 h2{font-size:34px!important}
 .stat{font-size:18px!important}
 }
@@ -71,21 +81,7 @@ h2{font-size:34px!important}
 
 <!-- HERO + AI TRIAGE (one interactive scanner) -->
 <section id="top" class="wrap" style="max-width:1280px;margin:0 auto;padding:48px 32px 88px;display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
-<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">// PHYSIOTHERAPY × ARTIFICIAL INTELLIGENCE · BHAKTAPUR</div>
-<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.03em">Your body, decoded.<br><span style="color:var(--accent)">Your recovery,</span> engineered.</h1>
-</div>
-<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<p style="margin:0;font-size:18px;line-height:1.6;color:#A9B6C8">Tap where it hurts on the scanner, answer 5 quick questions, and our physiotherapist reviews your answers on WhatsApp and replies with the right next step.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px">
-<a href="#triage" style="background:var(--accent);color:#04131A;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">Start free consultation ↓</a>
-<a href="#twin" style="border:1px solid #2A3A52;color:#E6EDF7;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px">Group &amp; travel programmes</a>
-</div>
-</div>
-</div>
-
-<div id="triage" class="card" style="border:1px solid #1A2840;border-radius:28px;background:#0A1120;padding:32px;display:flex;flex-wrap:wrap;gap:40px;align-items:stretch">
+<div id="triage" class="card" style="border:1px solid #1A2840;border-radius:28px;background:#0A1120;padding:32px;display:flex;flex-wrap:wrap;gap:40px;align-items:stretch;justify-content:center">
 <!-- scanner figure -->
 <div style="flex:0 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:center">
 <div style="position:relative;width:260px;height:520px;border:1px solid #1A2840;border-radius:22px;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.12),transparent 65%);overflow:hidden">
@@ -119,13 +115,13 @@ h2{font-size:34px!important}
 </div>
 
 <!-- questionnaire panel -->
-<div class="card-in" style="flex:1 1 440px;min-width:0;background:#05080F;border:1px solid #1F3350;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;font-size:16px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+<div class="card-in" style="flex:1 1 440px;min-width:0;background:#05080F;border:1px solid #1F3350;border-radius:20px;display:flex;flex-direction:column;font-size:16px;overflow:hidden">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:20px 24px;border-bottom:1px solid #1F3350">
 <div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7F8EA3"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)"></span>NeRoG Assistant · online</div>
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FFC79A">ZONE · <span id="zoneLabel"></span></div>
 </div>
-<div id="chat" style="display:flex;flex-direction:column;gap:16px"></div>
-<div style="margin-top:auto;font-size:12px;color:#7F8EA3">Not a diagnosis. For emergencies, seek urgent care.</div>
+<div id="chat" class="chat-scroll" style="flex:1;min-height:0;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px"></div>
+<div style="padding:12px 24px;border-top:1px solid #1F3350;font-size:12px;color:#7F8EA3;text-align:center">Not a diagnosis. For emergencies, seek urgent care.</div>
 </div>
 </div>
 </section>
@@ -134,29 +130,39 @@ h2{font-size:34px!important}
 <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.12em">02 · THE INTELLIGENT CLINIC</div>
 <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;max-width:760px">Care that sees, learns and adapts with you.</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/small-group-work.jpeg' %}" alt="Small-group physiotherapy session"></div>
+<div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">GROUP THERAPY</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Small-group sessions</h3>
 <p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Physio-led group classes for back care, knee strength and mobility. Train alongside others with the same goals. [DAYS &amp; TIMES] · [PRICE] per session.</p>
 <a href="#book" style="align-self:flex-start;background:var(--accent);color:#04131A;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book a group slot →</a>
 </div>
-<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/before-you-fly.jpeg' %}" alt="Before You Fly travel-ready treatment"></div>
+<div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">TRAVEL PACKAGES</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Before You Fly programmes</h3>
 <p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Short travel-ready courses so you board pain-free and arrive ready to move. Choose a package: [PACKAGE 1] · [PACKAGE 2] · [PACKAGE 3].</p>
 <a href="#book" style="align-self:flex-start;background:var(--accent);color:#04131A;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:15px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Choose a package →</a>
 </div>
-<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/evidence-based.jpeg' %}" alt="Evidence-backed exercise rehab session"></div>
+<div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">CLINICAL DECISION SUPPORT</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Evidence-backed plans</h3>
 <p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Our AI cross-checks your findings against clinical guidelines so your physio builds the plan on the strongest evidence.</p>
-
 </div>
-<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+</div>
+<div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/exercise-coach.jpeg' %}" alt="Guided exercise coaching session"></div>
+<div style="padding:28px;display:flex;flex-direction:column;gap:14px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">SMART HOME PROGRAMME</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Exercises that coach you</h3>
 <p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Guided video exercises with rep counting and form feedback, adapting difficulty as you get stronger.</p>
-
+</div>
 </div>
 </div>
 </section>
@@ -199,10 +205,7 @@ h2{font-size:34px!important}
 <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:48px;line-height:1.05;font-weight:600;letter-spacing:-.02em">Our specialized services</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
 <div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Robotic Ankle Trainer]</div>
-</div>
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/robotic-ankle-trainer.jpeg' %}" alt="Robotic Ankle Trainer in use"></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">ROBOTICS</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Robotic Ankle Trainer</h3>
@@ -211,10 +214,7 @@ h2{font-size:34px!important}
 </div>
 </div>
 <div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Wrist CPM]</div>
-</div>
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/wrist-cpm.jpeg' %}" alt="Wrist CPM therapy in use"></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">CONTINUOUS PASSIVE MOTION</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Wrist CPM</h3>
@@ -223,10 +223,7 @@ h2{font-size:34px!important}
 </div>
 </div>
 <div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Laser Therapy]</div>
-</div>
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/laser-therapy.jpeg' %}" alt="Laser therapy in use"></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">LASER THERAPY</div>
 <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Laser Therapy</h3>
@@ -235,15 +232,12 @@ h2{font-size:34px!important}
 </div>
 </div>
 <div style="background:#0A1120;border:1px solid #1A2840;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-<div style="aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,rgba(92,242,224,.10),transparent 70%),#0F1A2C;border-bottom:1px solid #1A2840;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7F8EA3">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px">[PHOTO · Iontophoresis]</div>
-</div>
+<div class="svc-photo" style="border-bottom:1px solid #1A2840"><img src="{% static 'website/images/posture-analysis.jpeg' %}" alt="AI posture analysis against a measurement grid"></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">IONTOPHORESIS</div>
-<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Iontophoresis</h3>
-<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">A mild electric current carries medication through the skin to the painful area, with no needles.</p>
-<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this therapy →</a>
+<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF9F5A">AI ASSESSMENT</div>
+<h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Posture Analysis</h3>
+<p style="margin:0;color:#A9B6C8;font-size:15px;line-height:1.6;flex-grow:1">Grid-mapped photos measure head, neck and spinal alignment, so postural problems are caught and corrected before they turn into pain.</p>
+<a href="#book" style="align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book this assessment →</a>
 </div>
 </div>
 </div>
@@ -319,55 +313,106 @@ function renderZones() {
   }
 }
 
-function renderChat() {
+let typingTimer = null;
+
+function scrollChatToBottom() {
+  // scrolls whichever actually needs it: the chat panel itself where it has its own scrollbar (desktop),
+  // or the whole page where the panel just grows with its content (mobile, where it wraps below the scanner)
+  chatEl.scrollTop = chatEl.scrollHeight;
+  const last = chatEl.lastElementChild;
+  if (last) last.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function appendUserBubble(text) {
+  chatEl.appendChild(el('div', { class: 'bubble-user' }, text));
+  scrollChatToBottom();
+}
+
+function appendBotRow(content) {
+  const row = el('div', { class: 'bot-row' });
+  row.appendChild(el('div', { class: 'avatar' }));
+  const body = el('div', { class: 'bot-body' });
+  if (typeof content === 'string') body.textContent = content; else body.appendChild(content);
+  row.appendChild(body);
+  chatEl.appendChild(row);
+  scrollChatToBottom();
+  return row;
+}
+
+function showTyping() {
+  const row = el('div', { class: 'bot-row' });
+  row.appendChild(el('div', { class: 'avatar' }));
+  const dots = el('div', { class: 'typing' });
+  dots.append(el('span', {}), el('span', {}), el('span', {}));
+  row.appendChild(dots);
+  chatEl.appendChild(row);
+  scrollChatToBottom();
+  return row;
+}
+
+// redraws the conversation so far instantly (the zone intro, then each answered question paired with the answer given) — used when a zone is tapped or the quiz restarts
+function renderHistory() {
+  chatEl.innerHTML = '';
+  appendUserBubble('I have pain in my ' + AREAS[picked].name + '.');
+  const qs = questionsFor(AREAS[picked]);
+  answers.forEach((v, i) => { appendBotRow(qs[i].text); appendUserBubble(v); });
+}
+
+// shows a brief typing indicator, then the assistant's next turn: the next question, or the final assessment once all questions are answered
+function nextTurn() {
   const area = AREAS[picked];
   const qs = questionsFor(area);
   zoneLabelEl.textContent = area.label;
-  chatEl.innerHTML = '';
-  chatEl.appendChild(el('div', { class: 'bubble-user' }, 'I have pain in my ' + area.name + '.'));
+  const typingRow = showTyping();
+  typingTimer = setTimeout(() => {
+    typingRow.remove();
+    if (answers.length < qs.length) {
+      const step = answers.length, q = qs[step];
+      const wrap = el('div', {});
+      wrap.appendChild(el('div', { class: 'mono' }, 'QUESTION ' + (step + 1) + ' OF ' + qs.length));
+      const bar = el('div', { class: 'bar' }); const fill = el('div', { class: 'bar-fill' });
+      fill.style.width = Math.round(step / qs.length * 100) + '%'; bar.appendChild(fill); wrap.appendChild(bar);
+      wrap.appendChild(el('div', { style: 'margin-top:6px' }, q.text));
+      appendBotRow(wrap);
+      const opts = el('div', { class: 'opts' });
+      q.opts.forEach((label) => {
+        const b = el('button', { type: 'button', class: 'opt' }, label);
+        b.addEventListener('click', () => { appendUserBubble(label); answers.push(label); nextTurn(); });
+        opts.appendChild(b);
+      });
+      chatEl.appendChild(opts);
+      scrollChatToBottom();
+      return;
+    }
 
-  if (answers.length < qs.length) {
-    const step = answers.length, q = qs[step];
-    chatEl.appendChild(el('div', { class: 'mono' }, 'QUESTION ' + (step + 1) + ' OF ' + qs.length));
-    const bar = el('div', { class: 'bar' }); const fill = el('div', { class: 'bar-fill' });
-    fill.style.width = Math.round(step / qs.length * 100) + '%'; bar.appendChild(fill); chatEl.appendChild(bar);
-    chatEl.appendChild(el('div', { class: 'bubble-bot' }, q.text));
-    const opts = el('div', { class: 'opts' });
-    q.opts.forEach((label) => {
-      const b = el('button', { type: 'button', class: 'opt' }, label);
-      b.addEventListener('click', () => { answers.push(label); renderChat(); });
-      opts.appendChild(b);
-    });
-    chatEl.appendChild(opts);
-    return;
-  }
+    if (qs.some((q, i) => q.redFlag && answers[i] === q.redFlag)) {
+      chatEl.appendChild(el('div', { class: 'alert' }, 'Some of your answers need prompt medical attention. Please call us on 9769000758 or visit a hospital today.'));
+    }
+    const sug = el('div', {});
+    sug.appendChild(document.createTextNode('Suggested starting point: '));
+    sug.appendChild(el('strong', { class: 'accent' }, area.path));
+    sug.appendChild(document.createTextNode(' — your physio confirms.'));
+    appendBotRow(sug);
 
-  chatEl.appendChild(el('div', { class: 'mono' }, 'YOUR ANSWERS'));
-  answers.forEach((v, i) => {
-    const row = el('div', { class: 'sum-row' });
-    row.appendChild(el('span', { class: 'muted' }, qs[i].k));
-    row.appendChild(el('span', {}, v));
-    chatEl.appendChild(row);
-  });
-  if (qs.some((q, i) => q.redFlag && answers[i] === q.redFlag)) {
-    chatEl.appendChild(el('div', { class: 'alert' }, 'Some of your answers need prompt medical attention. Please call us on 9769000758 or visit a hospital today.'));
-  }
-  const sug = el('div', { class: 'muted small' }, 'Suggested starting point: ');
-  sug.appendChild(el('strong', { class: 'accent' }, area.path));
-  sug.appendChild(document.createTextNode(' — your physio confirms.'));
-  chatEl.appendChild(sug);
-
-  const msg = 'Hello Shree NeRoG, I filled the online assessment.\nArea: ' + area.label + '\n' +
-    answers.map((v, i) => qs[i].k + ': ' + v).join('\n') + '\nPlease advise me on the next step.';
-  const actions = el('div', { class: 'opts' });
-  const wa = el('a', { class: 'btn-primary', href: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'Send to physio on WhatsApp →');
-  const again = el('button', { type: 'button', class: 'btn-ghost' }, 'Start again');
-  again.addEventListener('click', () => { answers = []; renderChat(); });
-  actions.append(wa, again);
-  chatEl.appendChild(actions);
+    const msg = 'Hello Shree NeRoG, I filled the online assessment.\nArea: ' + area.label + '\n' +
+      answers.map((v, i) => qs[i].k + ': ' + v).join('\n') + '\nPlease advise me on the next step.';
+    const actions = el('div', { class: 'opts' });
+    const wa = el('a', { class: 'btn-primary', href: 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'Send to physio on WhatsApp →');
+    const again = el('button', { type: 'button', class: 'btn-ghost' }, 'Start again');
+    again.addEventListener('click', () => { answers = []; startConversation(); });
+    actions.append(wa, again);
+    chatEl.appendChild(actions);
+    scrollChatToBottom();
+  }, 550);
 }
 
-function render() { renderZones(); renderChat(); }
+function startConversation() {
+  if (typingTimer) clearTimeout(typingTimer);
+  renderHistory();
+  nextTurn();
+}
+
+function render() { renderZones(); startConversation(); }
 render();
 </script>
 </body>
